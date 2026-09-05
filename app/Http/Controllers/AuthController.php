@@ -54,8 +54,8 @@ class AuthController extends Controller
         $u=$r->attributes->get('ruoyi_user');$user=RuoYi::camel($u);$user['admin']=(int)$u->user_id===1;
         $roles=RuoYi::roles($u->user_id);$user['roles']=$roles->map([RuoYi::class,'camel']);
         $user['dept']=RuoYi::camel(DB::table('sys_dept')->where('dept_id',$u->dept_id)->first());
-        return ['code'=>200,'user'=>$user,'roles'=>$roles->pluck('role_key')->all(),
-            'permissions'=>$user['admin']?['*:*:*']:RuoYi::menus($u->user_id)->pluck('perms')->filter()->values()->all()];
+        return ['code'=>200,'user'=>$user,'roles'=>RuoYi::roleKeys($u->user_id),
+            'permissions'=>RuoYi::permissions($u->user_id)];
     }
     public function routers(Request $r) {return ['code'=>200,'data'=>RuoYi::routers(RuoYi::menus($r->attributes->get('ruoyi_user')->user_id))];}
     public function logout(Request $r) {DB::table('sys_access_token')->where('id',$r->attributes->get('ruoyi_token')->id)->delete();return ['code'=>200,'msg'=>'已退出'];}

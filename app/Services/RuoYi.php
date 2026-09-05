@@ -23,18 +23,42 @@ class RuoYi
             ->where('status','0')->whereNull('delete_time')->get();
     }
 
+    // 功能权限继承；保留 roles() 的显式分配结果供编辑和数据范围使用。
+    public static function effectiveRoles($userId)
+    {
+        $roles = self::roles($userId);
+        if ((int)$userId === 1 || $roles->contains('role_key', 'admin')) {
+            $base = DB::table('sys_role')->where('role_key', 'common')->where('status', '0')->whereNull('delete_time')->get();
+            $roles = $roles->merge($base)->unique('role_id')->values();
+        }
+        return $roles;
+    }
+
+    public static function roleKeys($userId)
+    {
+        $keys = self::effectiveRoles($userId)->pluck('role_key');
+        if ((int)$userId === 1) $keys->push('admin');
+        return $keys->unique()->values()->all();
+    }
+
     public static function menus($userId)
     {
         $q = DB::table('sys_menu')->where('status','0')->whereNull('delete_time')->orderBy('order_num')->orderBy('menu_id');
-        if ((int)$userId !== 1) $q->whereIn('menu_id', DB::table('sys_role_menu')->whereIn('role_id', self::roles($userId)->pluck('role_id'))->pluck('menu_id'));
+        if ((int)$userId !== 1) $q->whereIn('menu_id', DB::table('sys_role_menu')->whereIn('role_id', self::effectiveRoles($userId)->pluck('role_id'))->pluck('menu_id'));
         return $q->get();
+    }
+
+    public static function permissions($userId)
+    {
+        if ((int)$userId === 1) return ['*:*:*'];
+        return self::menus($userId)->flatMap(function ($m) {
+            return explode(',', $m->perms ?? '');
+        })->filter()->unique()->values()->all();
     }
 
     public static function permits($userId, $permission)
     {
-        return (int)$userId === 1 || self::menus($userId)->contains(function ($m) use ($permission) {
-            return in_array($permission, explode(',', $m->perms ?? ''), true);
-        });
+        return (int)$userId === 1 || in_array($permission, self::permissions($userId), true);
     }
 
     public static function authorize($permission)

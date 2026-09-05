@@ -26,6 +26,54 @@ class RuoYiTest extends TestCase
         $this->getJson('/api/getRouters')->assertOk()->assertJsonPath('data.0.component','Layout');
         $this->postJson('/api/logout')->assertOk();$this->getJson('/api/getInfo')->assertStatus(401);
     }
+    public function test_unified_backend_inherits_common_without_granting_superuser()
+    {
+        $this->limitedUser();
+        $commonMenus = DB::table('sys_role_menu')->where('role_id',2)->pluck('menu_id')->all();
+        $configMenu = DB::table('sys_menu')->where('perms','system:config:list')->value('menu_id');
+        DB::table('sys_menu')->where('menu_id',$configMenu)->update(['perms'=>'system:config:list,member:read']);
+        DB::table('sys_role_menu')->where('role_id',1)->delete();
+        DB::table('sys_role_menu')->insert(['role_id'=>1,'menu_id'=>$configMenu]);
+        DB::table('sys_role')->where('role_id',1)->update(['data_scope'=>'5']);
+        DB::table('sys_user_role')->where('user_id',9)->update(['role_id'=>1]);
+        $manager = $this->token('reader','reader-password-123');
+        $root = $this->token();
+        $this->withToken($manager)->getJson('/api/getInfo')->assertOk()->assertJsonPath('user.admin',false);
+        $info = $this->getJson('/api/getInfo')->json();
+        $this->assertEqualsCanonicalizing(['admin','common'],$info['roles']);
+        $this->assertCount(1,$info['user']['roles']);
+        $this->assertNotContains('*:*:*',$info['permissions']);
+        $this->assertContains('member:read',$info['permissions']);
+        $this->assertContains('system:config:list',$info['permissions']);
+        $this->getJson('/api/system/user/list')->assertOk()->assertJsonPath('total',1);
+        $this->getJson('/api/system/config/list')->assertOk();
+        $this->getJson('/api/system/user/profile')->assertOk();
+        $this->postJson('/api/system/role',['roleName'=>'forbidden'])->assertStatus(403);
+        $this->withToken($root)->getJson('/api/getInfo')->assertJsonPath('permissions',['*:*:*']);
+        $this->assertContains('common',$this->getJson('/api/getInfo')->json('roles'));
+        $this->getJson('/api/system/user/profile')->assertOk();
+
+        DB::table('sys_role')->where('role_id',2)->update(['status'=>'1']);
+        $this->withToken($manager)->getJson('/api/getInfo')->assertJsonPath('roles',['admin']);
+        $this->getJson('/api/system/user/list')->assertStatus(403);
+        $this->getJson('/api/system/config/list')->assertOk();
+        DB::table('sys_role')->where('role_id',2)->update(['status'=>'0','delete_time'=>now()]);
+        $this->getJson('/api/system/user/list')->assertStatus(403);
+        DB::table('sys_role')->where('role_id',2)->update(['delete_time'=>null]);
+        DB::table('sys_menu')->whereIn('menu_id',$commonMenus)->update(['status'=>'1']);
+        $this->getJson('/api/system/user/list')->assertStatus(403);
+        DB::table('sys_menu')->whereIn('menu_id',$commonMenus)->update(['status'=>'0']);
+        DB::table('sys_role')->where('role_id',1)->update(['status'=>'1']);
+        $this->getJson('/api/getInfo')->assertJsonPath('roles',[]);
+        $this->getJson('/api/system/config/list')->assertStatus(403);
+        $this->getJson('/api/system/user/list')->assertStatus(403);
+        DB::table('sys_user_role')->where('user_id',9)->update(['role_id'=>2]);
+        $this->getJson('/api/getInfo')->assertJsonPath('roles',['common']);
+        $this->getJson('/api/system/user/list')->assertOk();
+        $this->getJson('/api/system/config/list')->assertStatus(403);
+        $this->getJson('/api/system/user/profile')->assertOk();
+    }
+
     public function test_captcha_is_required_and_one_time()
     {
         config(['ruoyi.captcha'=>true]);Cache::put('captcha:test','4',120);
