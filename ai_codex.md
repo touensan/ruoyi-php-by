@@ -14,4 +14,4 @@
 
 ## 2026-09-08｜v0.2.0 Release
 
-用户要求发布最新 main 对应下载包。v0.2.0 包含统一后台 RBAC、锁定的 Composer 生产依赖和构建后的 Vue 前端；包内 `BUILD_INFO.json` 记录源码与产物摘要。旧 v0.1.0 保持历史状态。实际发布地址、附件 SHA-256 和本轮验证结果以 GitHub Release 与 `docs/DEVELOPMENT.md` 的最新记录为准；本次不部署任何业务站。
+用户要求发布最新 main 对应下载包。v0.2.0 包含统一后台 RBAC、锁定的 Composer 生产依赖和构建后的 Vue 前端；发布前更新 Axios、ECharts、js-cookie 与 glob，以清除本轮发现的前端生产依赖公告。包内 `BUILD_INFO.json` 记录源码与产物摘要。旧 v0.1.0 保持历史状态。实际发布地址、附件 SHA-256 和本轮验证结果以 GitHub Release 与 `docs/DEVELOPMENT.md` 的最新记录为准；本次不部署任何业务站。
