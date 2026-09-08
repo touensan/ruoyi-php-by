@@ -1,6 +1,6 @@
 # 功能与迁移范围
 
-**本页描述当前 main 源码，不是历史下载包。** 标签与下载包能力见 [VERSIONS.md](VERSIONS.md)。
+**本页描述 v0.2.0 源码及对应 Release 包。** 标签与下载包能力见 [VERSIONS.md](VERSIONS.md)。
 
 基准：`touensan/ruoyi-go-by@fbaf4bf964912ed972d51217ecd6f50acef692a6`。上游这个提交已恢复原生若依主线；不将网页缓存里的 Whiteyun Vue、积分、兑换中心等旧版描述当作本版需求。
 

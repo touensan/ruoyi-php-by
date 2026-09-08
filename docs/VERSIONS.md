@@ -1,26 +1,28 @@
 # 源码、标签与下载包状态
 
-核对日期：2026-09-05。功能描述按所属版本解读，历史发布说明不代表当前源码。
+核对日期：2026-09-08。功能描述按所属版本解读，历史发布说明不代表当前源码。
 
-当前 `main` 在 v0.1.0 兼容基线之后加入了统一后台 RBAC。GitHub 仅发布过 `v0.1.0` 标签；即使当前项目没有另改版本号，标签源码也不会自动包含 main 后续提交。
+当前稳定版本为 **v0.2.0**，在 v0.1.0 兼容基线上加入统一后台 RBAC，并提供包含 Composer 生产依赖和 Vue 前端产物的安装包。
 
 | 来源 | 实际含义 |
 | --- | --- |
-| `main` | 当前 Laravel / MySQL 源码，含统一后台 RBAC |
+| `v0.2.0` | 当前 Laravel / MySQL 稳定包，含统一后台 RBAC、生产依赖和前端产物 |
+| `main` | v0.2.0 发布后继续开发的分支；不会自动改变已发布附件 |
 | `v0.1.0` | 历史初版源码快照，不含后续 RBAC 修正；无附加预编译运行包 |
 
 ## 获取当前功能
 
-使用 [main 源码](https://github.com/touensan/ruoyi-php-by/tree/main)，记录 `git rev-parse HEAD` 的完整提交号，并按 [README](../README.md) 构建/安装。已有部署升级前先备份并阅读迁移说明。
+从 [v0.2.0 Release](https://github.com/touensan/ruoyi-php-by/releases/tag/v0.2.0) 下载运行包和 `SHA256SUMS`，校验后按 [README](../README.md) 安装。已有部署升级前先备份并阅读迁移说明。
 
 [Releases](https://github.com/touensan/ruoyi-php-by/releases) 中的附件和 GitHub 自动生成的 Source code ZIP/TAR 均对应其标签，不能因发布页位于列表首位、标记 Latest 或版本号较大，就当成 main 的最新代码。
 
-本次更正文档和发布说明，不移动旧标签、不替换旧包、不改变其校验和。旧包内的文档也属于该版本的历史快照；当前状态请以本页为准。
+旧标签保持原样；其内部文档属于历史快照。Release 包内 `BUILD_INFO.json` 记录源码提交、依赖锁文件和前端产物摘要。
 
 ## 已核对的标签与附件
 
 | 标签 | 对应源码提交 | 附件 |
 | --- | --- | --- |
+| [v0.2.0](https://github.com/touensan/ruoyi-php-by/releases/tag/v0.2.0) | 见包内 `BUILD_INFO.json` | ruoyi-php-by-v0.2.0.tar.gz, SHA256SUMS |
 | [v0.1.0](https://github.com/touensan/ruoyi-php-by/releases/tag/v0.1.0) | [`caf414a`](https://github.com/touensan/ruoyi-php-by/tree/caf414ab0080d5c5982d583f9736249fefbdbb3c) | 无附加资产；可下载 GitHub 标签源码 |
 
 ## 维护约定

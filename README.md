@@ -8,7 +8,7 @@
 
 ## 当前源码与下载版本
 
-当前 `main` 在 v0.1.0 兼容基线之后加入了统一后台 RBAC。GitHub 仅发布过 `v0.1.0` 标签；即使当前项目没有另改版本号，标签源码也不会自动包含 main 后续提交。 完整对应关系见 [版本与下载状态](docs/VERSIONS.md)。
+当前稳定包为 [v0.2.0](https://github.com/touensan/ruoyi-php-by/releases/tag/v0.2.0)，包含 v0.1.0 兼容基线及后续统一后台 RBAC。下载包已包含锁定的 Composer 生产依赖和构建后的 Vue 前端；完整对应关系见 [版本与下载状态](docs/VERSIONS.md)。
 
 ## 统一后台
 
@@ -40,6 +40,8 @@
 - Node.js 22、npm（前端构建）。Redis 可选，默认使用文件缓存。
 
 ## 安装后端
+
+如使用 Release 包，先下载 `ruoyi-php-by-v0.2.0.tar.gz` 与 `SHA256SUMS` 并校验；无需再次执行 Composer 和前端构建。源码方式按下列步骤安装。
 
 先创建专属空数据库与专属 MySQL 账号，不要连接已有业务库。
 
