@@ -57,3 +57,11 @@
 - 核对当前源码、历史标签、README/前端说明、功能/部署文档和 GitHub Release。新增 `VERSIONS.md`，明确 main 与标签/附件不会自动同步；历史功能限制保留所属版本，避免将“未联调”误写为“未实现”。
 - 审查覆盖全部六条历史 Release，当前源码与历史标签分别说明。本次不创建新标签、不替换下载包，也不改变既有附件校验和；发布页说明与本文档配套维护。
 - 本仓库仅文档修正，未改变运行代码或依赖；按文档范围核对链接、版本措辞及历史附件，未重复运行与此改动无关的功能构建。
+
+## 2026-09-08｜v0.2.0 Release 验证
+
+- PHP 8.3 SQLite：14 项测试、113 个断言通过，构建机缺少 fileinfo 的上传用例跳过；同一运行代码此前在 PHP 8.1、MySQL 5.7 与 fileinfo 环境完成 14 项、132 个断言。
+- 前端将 Axios、ECharts、js-cookie 与 glob 更新到修复版本；Node 22.22.0 上 7 项 RBAC 测试及生产构建通过，`npm audit --omit=dev` 为 0 项报告。
+- 安装包包含 Composer 锁定的生产依赖和构建后的前端，路径与符号链接经过归档安全检查；不含 `.env`、日志、会话、上传、Node 依赖目录或项目记忆。解包后 `php artisan --version` 返回 Laravel 8.83.29。
+- Composer 构建机仅因缺少 fileinfo 使用 `--ignore-platform-req=ext-fileinfo`；部署仍强制要求该扩展。Laravel 8 与 Composer 依赖的既有安全公告未因此消失，继续以 `COMPATIBILITY.md` 为准。
+- 运行包按源码和构建规格生成不可变缓存，再以只读凭据取回核对；GitHub 附件另行下载验证。发布不代表任何业务站点已部署。
