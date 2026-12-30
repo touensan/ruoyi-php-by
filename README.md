@@ -1,7 +1,5 @@
 # RuoYi-PHP BY
 
-**[夸克网盘离线下载](https://pan.quark.cn/s/772b814d11a5)**　将运行包下载到电脑，再上传到目标服务器，按下方部署说明操作。 文件夹内附版本和 SHA-256 校验值。
-
 保留原生 RuoYi Vue 3 管理界面，以 Laravel + MySQL 实现后端的开源后台管理系统。
 
 主要参考 [touensan/ruoyi-go-by](https://github.com/touensan/ruoyi-go-by)，以其 `fbaf4bf` 提交的原生若依主线为前端基准；参考 [RuoYi-Vue](https://gitee.com/y_project/RuoYi-Vue) 的权限与接口约定，以及 [B5LaravelCMF](https://gitee.com/b5net/b5-laravel-cmf) 的 Laravel 后台组织方式。
@@ -11,6 +9,8 @@
 ## 当前源码与下载版本
 
 当前稳定包为 [v0.2.0](https://github.com/touensan/ruoyi-php-by/releases/tag/v0.2.0)，包含 v0.1.0 兼容基线及后续统一后台 RBAC。下载包已包含锁定的 Composer 生产依赖和构建后的 Vue 前端；完整对应关系见 [版本与下载状态](docs/VERSIONS.md)。
+
+如果在中国大陆访问 GitHub 时下载缓慢或连接不稳定，可改用[夸克网盘备用下载](https://pan.quark.cn/s/772b814d11a5)。请核对文件名和版本。
 
 ## 统一后台
 
