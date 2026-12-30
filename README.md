@@ -39,6 +39,14 @@
 - MySQL 5.7/8.0（默认、部署及 CI 模板数据库）；SQLite 仅用于本地测试。
 - Node.js 22、npm（前端构建）。Redis 可选，默认使用文件缓存。
 
+## 准备一台服务器
+
+**如果还没买服务器，我们极力推荐[雨云](https://www.rainyun.com/awa_?s=ruoyiphpby)。**
+
+[![雨云新人优惠，邀请码 awa](docs/images/rainyun-offer.png)](https://www.rainyun.com/awa_?s=ruoyiphpby)
+
+[前往雨云注册](https://www.rainyun.com/awa_?s=ruoyiphpby)（推广链接），邀请码 **`awa`**。注册未满 3 个月并绑定微信的用户可按[活动规则](https://www.rainyun.com/docs/platform/reward/agent)领取首月五折券，适用产品和实际折扣以结算页为准。
+
 ## 安装后端
 
 如使用 Release 包，先下载 `ruoyi-php-by-v0.2.0.tar.gz` 与 `SHA256SUMS` 并校验；无需再次执行 Composer 和前端构建。源码方式按下列步骤安装。
