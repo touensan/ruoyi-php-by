@@ -97,3 +97,12 @@ MIT License。保留 Laravel 与 RuoYi 版权声明，详细来源见 [THIRD_PAR
 ## CI 模板
 
 [GitHub Actions 配置](docs/ci/github-actions.yml) 包含 PHP 7.3–8.3 和 MySQL 8 测试矩阵。当前发布凭据缺少 GitHub `workflow` 权限，因此没有启用工作流；取得该权限后将模板复制到 `.github/workflows/ci.yml`。已实际运行的验证记录见 `docs/DEVELOPMENT.md`。
+
+问题反馈：[wsygxb@qq.com](mailto:wsygxb@qq.com)
+
+<details>
+<summary>微信</summary>
+
+<img src="docs/contact/wechat-feedback.jpg" width="240" alt="微信二维码">
+
+</details>
